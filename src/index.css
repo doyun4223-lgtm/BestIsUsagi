@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Jua', 'Noto Sans KR', sans-serif;
+    --font-body: 'Noto Sans KR', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #121611;
+    color: #f8f5ec;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes cryFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.75) rotate(-6deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.12) rotate(3deg);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -28px) scale(1.0) rotate(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(0.92) rotate(0deg);
+  }
+}
+
+.animate-cry {
+  animation: cryFloat 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

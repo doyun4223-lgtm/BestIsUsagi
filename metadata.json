@@ -1,0 +1,6 @@
+{
+  "name": "우사기의 숲속 토벌 대모험",
+  "description": "우사기 1인칭 시점으로 낮과 밤이 순환하는 숲에서 치이카와, 시사, 랏코를 구출하고 랏코의 검으로 최종 괴물을 토벌하는 3D 액션 서바이벌 어드벤처",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
