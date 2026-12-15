@@ -8,19 +8,19 @@ interface CharacterPortraitProps {
 
 const NPC_AVATAR_MAP: Record<NpcId, { src: string; alt: string }> = {
   hachiware: {
-    src: '/assets/aistudio/3_b93ad8cf.jfif',
+    src: './assets/aistudio/3_b93ad8cf.jfif',
     alt: '하치와레 프로필',
   },
   chiikawa: {
-    src: '/assets/aistudio/12412414_4991cf5f.jfif',
+    src: './assets/aistudio/12412414_4991cf5f.jfif',
     alt: '치이카와 프로필',
   },
   shisa: {
-    src: '/assets/aistudio/1243_50251f1b.jfif',
+    src: './assets/aistudio/1243_50251f1b.jfif',
     alt: '시사 프로필',
   },
   rakko: {
-    src: '/assets/aistudio/2134_de25b98f.jfif',
+    src: './assets/aistudio/2134_de25b98f.jfif',
     alt: '랏코 프로필',
   },
 };

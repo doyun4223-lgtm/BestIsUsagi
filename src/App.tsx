@@ -62,33 +62,39 @@ export default function App() {
   const [cries, setCries] = useState<FloatingCry[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const [engineError, setEngineError] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
-    const engine = new GameEngine(container, {
-      onHudUpdate: (nextHud) => setHud(nextHud),
-      onDialogueChange: (nextDlg) => setDialogue(nextDlg),
-      onFloatingCry: (cry) => {
-        setCries((prev) => [...prev.slice(-6), cry]);
-        window.setTimeout(() => {
-          setCries((prev) => prev.filter((item) => item.id !== cry.id));
-        }, 950);
-      },
-      onToast: (message) => {
-        setToast(message);
-        if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-        toastTimerRef.current = window.setTimeout(() => setToast(null), 3600);
-      },
-    });
-
-    engineRef.current = engine;
+    let engine: GameEngine | null = null;
+    try {
+      engine = new GameEngine(container, {
+        onHudUpdate: (nextHud) => setHud(nextHud),
+        onDialogueChange: (nextDlg) => setDialogue(nextDlg),
+        onFloatingCry: (cry) => {
+          setCries((prev) => [...prev.slice(-6), cry]);
+          window.setTimeout(() => {
+            setCries((prev) => prev.filter((item) => item.id !== cry.id));
+          }, 950);
+        },
+        onToast: (message) => {
+          setToast(message);
+          if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+          toastTimerRef.current = window.setTimeout(() => setToast(null), 3600);
+        },
+      });
+      engineRef.current = engine;
+    } catch (err) {
+      console.error('GameEngine init failed:', err);
+      setEngineError('3D 그래픽(WebGL)을 초기화하지 못했습니다. 브라우저의 하드웨어 가속을 확인해 주세요.');
+    }
 
     return () => {
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-      engine.dispose();
+      engine?.dispose();
       engineRef.current = null;
     };
   }, []);
@@ -110,6 +116,12 @@ export default function App() {
       {/* Title Screen */}
       {hud.phase === 'title' && (
         <TitleScreen onStart={handleStart} onOpenGallery={() => setGalleryOpen(true)} />
+      )}
+
+      {engineError && (
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 rounded-xl bg-[#2b1518] border border-[#ff6b82]/50 px-4 py-2.5 text-xs sm:text-sm text-[#ffd6de] shadow-xl">
+          {engineError}
+        </div>
       )}
 
       {/* Active Gameplay HUD */}
